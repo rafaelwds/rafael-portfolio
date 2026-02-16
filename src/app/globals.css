@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 10 10 10;         /* quase preto */
+  --fg: 232 255 240;      /* quase branco */
+  --muted: 140 155 146;   /* cinza esverdeado */
+  --card: 14 14 14;
+  --border: 35 35 35;
+  --green: 0 255 140;     /* verde neon */
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  color: rgb(var(--fg));
+  background:
+    radial-gradient(700px circle at 20% 10%, rgba(var(--green), 0.12), transparent 45%),
+    radial-gradient(700px circle at 80% 20%, rgba(var(--green), 0.08), transparent 45%),
+    rgb(var(--bg));
+}
+
+::selection {
+  background: rgba(var(--green), 0.25);
+}
+
+.animate-braceIdleL { animation: braceIdleShake 6.5s ease-in-out infinite; }
+.animate-braceIdleR { animation: braceIdleShake 6.5s ease-in-out infinite; animation-delay: 0.8s; }
+
+@keyframes braceIdleShake {
+  /* fica parado a maior parte do tempo */
+  0%, 86%   { transform: translateX(0) rotate(0deg); }
+
+  /* tremidinha curta (dura ~1s dentro de um loop maior) */
+  87%       { transform: translateX(-1px) rotate(-6deg); }
+  88%       { transform: translateX(1px)  rotate(6deg); }
+  89%       { transform: translateX(-2px) rotate(-8deg); }
+  90%       { transform: translateX(2px)  rotate(8deg); }
+  91%       { transform: translateX(-1px) rotate(-6deg); }
+  92%       { transform: translateX(1px)  rotate(6deg); }
+  93%       { transform: translateX(0) rotate(0deg); }
+
+  100%      { transform: translateX(0) rotate(0deg); }
+}
+
+.animate-braceIdle {
+  animation: braceIdleShake 6.5s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
